@@ -1,0 +1,13 @@
+﻿{% if page_obj.has_other_pages %}
+<div class="pagination" style="margin: 24px 0; text-align: center;">
+    {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}{% if active_filter %}&filter={{ active_filter }}{% endif %}">← Назад</a>
+    {% endif %}
+
+    <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}{% if active_filter %}&filter={{ active_filter }}{% endif %}">Вперёд →</a>
+    {% endif %}
+</div>
+{% endif %}

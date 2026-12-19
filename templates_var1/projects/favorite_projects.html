@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Избранное{% endblock %}
+{% block page_id %}favorites{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/project_list.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="project-container">
+    <h1 class="project-title">Избранные проекты</h1>
+    <p class="project-subtitle">Проекты, которые вас заинтересовали</p>
+
+    {% if projects %}
+    <div class="projects-grid">
+        {% for project in projects %}
+        {% include 'includes/project-card.html' %}
+        {% endfor %}
+    </div>
+    <div id="empty-favorite-template" style="display: none;">
+        {% include 'includes/empty-project-card.html' with empty_title="Пока нет избранных проектов" empty_message="Добавляйте проекты в избранное, чтобы не потерять их" button_link="/projects/list/" button_text="Посмотреть проекты" %}
+    </div>
+    {% else %}
+    <div id="empty-favorite-template">
+        {% include 'includes/empty-project-card.html' with empty_title="Пока нет избранных проектов" empty_message="Добавляйте проекты в избранное, чтобы не потерять их" button_link="/projects/list/" button_text="Посмотреть проекты" %}
+    </div>
+    {% endif %}
+
+    {% include 'includes/pagination.html' %}
+</div>
+
+{% include 'includes/project-fav-toggle.js' %}
+{% endblock %}
